@@ -7,30 +7,4 @@ X-WR-CALNAME:Alianza Lima Vóley
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
-BEGIN:VEVENT
-UID:fpv-11179@fpv.org.pe
-DTSTAMP:20261127T210211Z
-DTSTART:20261128T220000Z
-DTEND:20261129T003000Z
-SUMMARY:🏐 Alianza Lima vs Perú U-19 · LNSV
-DESCRIPTION:Alianza Lima vs Perú U-19\nCompetencia: LNSV\nSede: Polidep
- ortivo Luisa Fuentes\nInicio: 28/11/2026 17:00 (hora del Este)\n\nFicha
-  oficial: https://fpv.org.pe/event/alianza-lima-peru/\n\nGenerado autom
- áticamente por voley-alianza-reminder
-LOCATION:Polideportivo Luisa Fuentes
-URL:https://fpv.org.pe/event/alianza-lima-peru/
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-SEQUENCE:0
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Partido de Alianza Lima
-TRIGGER:-PT1440M
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Partido de Alianza Lima
-TRIGGER:-PT60M
-END:VALARM
-END:VEVENT
 END:VCALENDAR
