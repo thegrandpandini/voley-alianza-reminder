@@ -23,8 +23,8 @@
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)]
-    [string]$Usuario,
+    # Opcional: si ya existe el remoto configurado, se deduce de su URL.
+    [string]$Usuario = "",
 
     [string]$Repo = "voley-alianza-reminder",
     [string]$Nombre = "",
@@ -65,6 +65,21 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
     }
 }
 Ok (& git --version)
+
+# --- 1b. deducir usuario y repo del remoto, si no se indicaron --------------
+# Asi, una vez publicado, basta con volver a correr  .\publicar_en_github.ps1
+# sin parametros.
+if (-not $Usuario) {
+    $urlRemota = git remote get-url origin 2>$null
+    if ($urlRemota -and $urlRemota -match 'github\.com[:/]([^/]+)/([^/]+?)(\.git)?$') {
+        $Usuario = $Matches[1]
+        $Repo = $Matches[2]
+        Ok "Remoto detectado: $Usuario/$Repo"
+    } else {
+        Mal "No hay remoto configurado. Indica:  .\publicar_en_github.ps1 -Usuario TU-USUARIO"
+        exit 1
+    }
+}
 
 # --- 2. repositorio local (va ANTES de la identidad) -------------------------
 if (-not (Test-Path ".git")) {

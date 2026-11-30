@@ -24,7 +24,21 @@ import urllib.request
 from . import config
 
 USER_AGENT = "voley-alianza-reminder/1.0 (+https://fpv.org.pe)"
-MAX_RETRIES = 4
+
+# Esperas entre intentos (segundos). Total ~37s antes de rendirse.
+# Un 403 de la FPV aparece de forma intermitente desde los servidores de
+# GitHub Actions (bloquean ciertas IPs de Azure); esperar no siempre lo
+# arregla, pero ha salvado ejecuciones cuando era un límite temporal.
+RETRY_DELAYS = (2, 5, 10, 20)
+MAX_RETRIES = len(RETRY_DELAYS) + 1
+
+BLOCKED_HINT = (
+    "La FPV respondió 403 (prohibido). Casi siempre significa que el sitio "
+    "está bloqueando la IP del servidor (típico en GitHub Actions, que usa IPs "
+    "de Azure). No es un fallo del código: la siguiente ejecución suele "
+    "funcionar desde otra IP. Si se repite varios días, ejecuta el robot desde "
+    "tu PC (ver README, sección Entretiempo)."
+)
 
 
 class FpvError(RuntimeError):
@@ -39,17 +53,44 @@ def _request_json(path: str, params: dict | None = None) -> tuple[list | dict, d
     last_error: Exception | None = None
     for attempt in range(1, MAX_RETRIES + 1):
         try:
+            # Rompe-caché: el sitio usa LiteSpeed y puede devolver una respuesta
+            # guardada de hace horas. Eso ya nos costó un calendario vacío
+            # (29-nov-2026): el robot consultó a las 20:21 y recibió una copia
+            # anterior a los partidos que la FPV había publicado a las 19:23 y
+            # 20:10. Con un parámetro distinto en cada intento, la URL nunca
+            # coincide con una entrada de caché y siempre leemos datos frescos.
+            fresh = dict(params or {})
+            fresh["_"] = f"{int(time.time() * 1000)}-{attempt}"
+            fresh_url = f"{config.FPV_BASE}/{path}?{urllib.parse.urlencode(fresh)}"
+
             request = urllib.request.Request(
-                url,
-                headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+                fresh_url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "application/json",
+                    "Cache-Control": "no-cache",
+                    "Pragma": "no-cache",
+                },
             )
             with urllib.request.urlopen(request, timeout=30) as response:
                 return json.loads(response.read().decode("utf-8")), dict(response.headers)
+        except urllib.error.HTTPError as error:
+            if error.code == 403:
+                last_error = error
+                if attempt < MAX_RETRIES:
+                    time.sleep(RETRY_DELAYS[attempt - 1])
+                    continue
+                raise FpvError(f"{BLOCKED_HINT}\n({url})") from error
+            # Otros 4xx no se arreglan reintentando.
+            if 400 <= error.code < 500:
+                raise FpvError(f"{url} -> HTTP {error.code}") from error
+            last_error = error
+            if attempt < MAX_RETRIES:
+                time.sleep(RETRY_DELAYS[attempt - 1])
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
             last_error = error
-            if attempt == MAX_RETRIES:
-                break
-            time.sleep(2 ** (attempt - 1))  # 1s, 2s, 4s...
+            if attempt < MAX_RETRIES:
+                time.sleep(RETRY_DELAYS[attempt - 1])
 
     raise FpvError(f"No se pudo leer {url}: {last_error}") from last_error
 

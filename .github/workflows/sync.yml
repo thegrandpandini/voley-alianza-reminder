@@ -24,7 +24,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     # Configuración opcional desde Settings -> Secrets and variables -> Actions
     # -> pestaña "Variables". Si no defines ninguna, se usan los valores por
@@ -65,18 +65,28 @@ jobs:
             echo "Sin credenciales de Google: sólo se actualizará el .ics."
           fi
 
+      # --- Consulta a la FPV -------------------------------------------------
+      # continue-on-error: la FPV bloquea de forma intermitente las IPs de
+      # GitHub (403). Si falla, NO queremos abortar el resto: hay que dejar un
+      # commit de actividad para que el workflow no se desactive a los 60 días.
+      # El fallo se reporta igual al final de la ejecución.
       - name: Ver los próximos partidos
+        id: check
+        continue-on-error: true
         run: python sync.py check
 
       - name: Sincronizar con Google Calendar
-        if: steps.creds.outputs.present == 'true'
+        if: steps.creds.outputs.present == 'true' && steps.check.outcome == 'success'
         run: python sync.py sync
 
       - name: Generar el archivo .ics
+        id: ics
+        continue-on-error: true
         run: python sync.py ics
 
       - name: Guardar el .ics en el repositorio
         id: save
+        if: steps.ics.outcome == 'success'
         run: |
           if [ -n "$(git status --porcelain docs/)" ]; then
             git config user.name  "github-actions[bot]"
@@ -95,21 +105,38 @@ jobs:
       # no habria commits. GitHub desactiva los workflows programados tras 60
       # dias sin actividad en el repo, y NO se reactivan solos: el robot moriria
       # durante el receso (abril -> septiembre).
-      # Este latido asegura al menos un commit al dia, siempre.
+      # Con `always()` el latido tambien se escribe los dias en que la FPV
+      # bloquea la IP, asi el repositorio nunca se queda inactivo.
       - name: Latido diario para no quedar inactivo
-        if: steps.save.outputs.changed == 'false'
+        if: always() && steps.save.outputs.changed != 'true'
         run: |
           mkdir -p .github
           date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/heartbeat.txt
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .github/heartbeat.txt
-          git commit --allow-empty -m "chore: latido diario (temporada baja)"
+          git commit --allow-empty -m "chore: latido diario"
           git push
-          echo "Sin partidos nuevos: deje un latido para mantener el workflow activo."
+          echo "Latido escrito para mantener el workflow activo."
 
       - name: Resumen del día
         if: always()
         run: |
-          echo "## Partidos de Alianza Lima" >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "## Partidos de Alianza Lima"
+            echo ""
+            echo "| Comprobación | Resultado |"
+            echo "|---|---|"
+            echo "| Consulta a la FPV | ${{ steps.check.outcome }} |"
+            echo "| Generación del .ics | ${{ steps.ics.outcome }} |"
+            echo "| Cambios en el .ics | ${{ steps.save.outputs.changed }} |"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
           python sync.py check >> "$GITHUB_STEP_SUMMARY" 2>&1 || true
+
+      # El aviso rojo se da al final, cuando el estado ya quedó guardado.
+      - name: Marcar la ejecución como fallida si la FPV no respondió
+        if: always() && (steps.check.outcome != 'success' || steps.ics.outcome != 'success')
+        run: |
+          echo "::error::La FPV no respondió. El calendario conserva la última versión buena y el repositorio sigue activo. Suele resolverse solo en la siguiente ejecución."
+          exit 1

@@ -436,6 +436,32 @@ secreto `VOLEY_TOKEN_JSON`.
 Puede que la FPV aún no los publique (suelen cargarse con pocos días de
 anticipación). El robot corre a diario, así que los captura en cuanto salgan.
 
+**La ejecución falló con `HTTP Error 403: Forbidden`**
+Es el fallo más habitual y **no es un bug del código**. La FPV bloquea de forma
+intermitente algunas IPs de los servidores de GitHub Actions (que corren en Azure).
+Como cada ejecución usa una IP distinta, unos días funciona y otros no: medido en
+la práctica, falla aproximadamente **1 de cada 5 días**.
+
+Qué implica y qué hace el sistema por su cuenta:
+
+- El calendario publicado **no se toca**: conserva la última versión buena
+  (comprobado con tests; el archivo queda idéntico byte a byte).
+- El repositorio **igual recibe un commit de actividad** (el "latido"), así que el
+  workflow no se desactiva por inactividad.
+- La ejecución se marca en rojo para que te enteres, pero **se arregla sola** al
+  día siguiente con otra IP.
+
+Si quieres cerrar el hueco de ese día, ejecuta desde tu PC (tu IP doméstica no
+está bloqueada):
+
+```powershell
+.\actualizar_ahora.ps1
+```
+
+Eso regenera el `.ics`, lo publica y actualiza GitHub Pages. Y si quieres que se
+haga solo todos los días desde tu propia IP, prográmalo con el Programador de
+tareas de Windows (la línea exacta está en la cabecera de `actualizar_ahora.ps1`).
+
 ---
 
 ## Tests
@@ -444,10 +470,11 @@ anticipación). El robot corre a diario, así que los captura en cuanto salgan.
 python -m unittest discover -s tests -t . -v
 ```
 
-46 pruebas: que el filtro por ID rechace a *Deportivo Alianza*, que los segundos
+51 pruebas: que el filtro por ID rechace a *Deportivo Alianza*, que los segundos
 basura se descarten, que los avisos del `.ics` sean válidos, la conversión a UTC,
-el escapado y plegado de líneas, que no dependamos de `?teams=`, y las reglas de
-horario de verano del Este (incluidos los dos cambios de hora).
+el escapado y plegado de líneas, que no dependamos de `?teams=`, las reglas de
+horario de verano del Este (incluidos los dos cambios de hora), y el trato del
+error 403 (reintenta y explica la causa).
 
 Los fixtures son respuestas reales de la API. Para refrescarlos:
 
@@ -471,7 +498,8 @@ voley/
   gcal.py      Cliente REST de Google Calendar
 sync.py        CLI: check / ics / login / sync
 publicar_en_github.ps1   Publica el repo en GitHub (con revisión de credenciales)
-tests/         46 pruebas + fixtures reales
+actualizar_ahora.ps1     Regenera el .ics y lo publica (respaldo si GitHub falla)
+tests/         51 pruebas + fixtures reales
 .github/       Workflow diario
 docs/          El .ics publicado (GitHub Pages)
 ```

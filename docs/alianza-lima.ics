@@ -8,17 +8,17 @@ X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:fpv-11174@fpv.org.pe
-DTSTAMP:20261119T181933Z
-DTSTART:20261122T233000Z
-DTEND:20261123T020000Z
-SUMMARY:🏐 Alianza Lima vs Atlético Atenea · LNSV
-DESCRIPTION:Alianza Lima vs Atlético Atenea\nCompetencia: LNSV\nSede: P
- olideportivo Luisa Fuentes\nInicio: 22/11/2026 18:30 (hora del Este)\n\
- nFicha oficial: https://fpv.org.pe/event/alianza-lima-atletico-atenea-3
- /\n\nGenerado automáticamente por voley-alianza-reminder
+UID:fpv-11382@fpv.org.pe
+DTSTAMP:20261130T235754Z
+DTSTART:20261205T233000Z
+DTEND:20261206T020000Z
+SUMMARY:🏐 Alianza Lima vs Universitario de Deportes · LNSV
+DESCRIPTION:Alianza Lima vs Universitario de Deportes\nCompetencia: LNSV
+ \nSede: Polideportivo Luisa Fuentes\nInicio: 05/12/2026 18:30 (hora del
+  Este)\n\nFicha oficial: https://fpv.org.pe/event/alianza-lima-universi
+ tario-4/\n\nGenerado automáticamente por voley-alianza-reminder
 LOCATION:Polideportivo Luisa Fuentes
-URL:https://fpv.org.pe/event/alianza-lima-atletico-atenea-3/
+URL:https://fpv.org.pe/event/alianza-lima-universitario-4/
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 SEQUENCE:0
@@ -34,17 +34,17 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fpv-11179@fpv.org.pe
-DTSTAMP:20261119T181933Z
-DTSTART:20261128T220000Z
-DTEND:20261129T003000Z
-SUMMARY:🏐 Alianza Lima vs Perú U-19 · LNSV
-DESCRIPTION:Alianza Lima vs Perú U-19\nCompetencia: LNSV\nSede: Polidep
- ortivo Luisa Fuentes\nInicio: 28/11/2026 17:00 (hora del Este)\n\nFicha
-  oficial: https://fpv.org.pe/event/alianza-lima-peru/\n\nGenerado autom
- áticamente por voley-alianza-reminder
+UID:fpv-11406@fpv.org.pe
+DTSTAMP:20261130T235754Z
+DTSTART:20261216T223000Z
+DTEND:20261217T010000Z
+SUMMARY:🏐 Alianza Lima vs Soan · LNSV
+DESCRIPTION:Alianza Lima vs Soan\nCompetencia: LNSV\nSede: Polideportivo
+  Luisa Fuentes\nInicio: 16/12/2026 17:30 (hora del Este)\n\nFicha ofici
+ al: https://fpv.org.pe/event/alianza-lima-soan-4/\n\nGenerado automáti
+ camente por voley-alianza-reminder
 LOCATION:Polideportivo Luisa Fuentes
-URL:https://fpv.org.pe/event/alianza-lima-peru/
+URL:https://fpv.org.pe/event/alianza-lima-soan-4/
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 SEQUENCE:0
