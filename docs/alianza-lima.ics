@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:fpv-11382@fpv.org.pe
-DTSTAMP:20261201T014600Z
+DTSTAMP:20261202T104034Z
 DTSTART:20261205T233000Z
 DTEND:20261206T020000Z
 SUMMARY:🏐 Alianza Lima vs Universitario de Deportes · LNSV
@@ -35,7 +35,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fpv-11406@fpv.org.pe
-DTSTAMP:20261201T014600Z
+DTSTAMP:20261202T104034Z
 DTSTART:20261216T223000Z
 DTEND:20261217T010000Z
 SUMMARY:🏐 Alianza Lima vs Soan · LNSV
@@ -45,6 +45,32 @@ DESCRIPTION:Alianza Lima vs Soan\nCompetencia: LNSV\nSede: Polideportivo
  camente por voley-alianza-reminder
 LOCATION:Polideportivo Luisa Fuentes
 URL:https://fpv.org.pe/event/alianza-lima-soan-4/
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+SEQUENCE:0
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Partido de Alianza Lima
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Partido de Alianza Lima
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fpv-11432@fpv.org.pe
+DTSTAMP:20261202T104034Z
+DTSTART:20261220T233000Z
+DTEND:20261221T020000Z
+SUMMARY:🏐 Latino Amisa vs Alianza Lima · LNSV
+DESCRIPTION:Latino Amisa vs Alianza Lima\nCompetencia: LNSV\nSede: Polid
+ eportivo Luisa Fuentes\nInicio: 20/12/2026 18:30 (hora del Este)\n\nFic
+ ha oficial: https://fpv.org.pe/event/olva-latino-alianza-lima-2/\n\nGen
+ erado automáticamente por voley-alianza-reminder
+LOCATION:Polideportivo Luisa Fuentes
+URL:https://fpv.org.pe/event/olva-latino-alianza-lima-2/
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 SEQUENCE:0
