@@ -24,6 +24,7 @@ class Match:
     url: str
     is_finished: bool
     home_is_followed: bool = True   # True si Alianza es el equipo local
+    manual_id: str = ""             # sólo para partidos que NO vienen de la FPV
 
     # --- Datos derivados ---------------------------------------------------
     @property
@@ -65,13 +66,19 @@ class Match:
     @property
     def fingerprint(self) -> str:
         """Huella del partido: cambia si la FPV reprograma fecha, hora o sede."""
-        raw = f"{self.fpv_id}|{self.start.isoformat()}|{self.duration_min}|{self.home}|{self.away}|{self.venue}"
+        raw = (f"{self.manual_id}|{self.fpv_id}|{self.start.isoformat()}|{self.duration_min}"
+               f"|{self.home}|{self.away}|{self.venue}")
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
     @property
     def calendar_key(self) -> str:
-        """ID estable para reconocer el evento dentro de Google Calendar."""
-        return f"fpv-{self.fpv_id}"
+        """UID estable dentro del archivo .ics."""
+        return self.manual_id or f"fpv-{self.fpv_id}"
+
+    @property
+    def external_key(self) -> str:
+        """ID para reconocer el evento en Google Calendar (sin duplicar)."""
+        return self.manual_id or str(self.fpv_id)
 
 
 def _clean(text: str) -> str:

@@ -98,6 +98,9 @@ CLIENT_SECRET_FILE = _text("VOLEY_CLIENT_SECRET", "client_secret.json")
 TOKEN_FILE = _text("VOLEY_TOKEN_FILE", "token.json")
 ICS_OUTPUT = _text("VOLEY_ICS_OUTPUT", "docs/alianza-lima.ics")
 
+# Partidos que la FPV no publica (Mundial de Clubes, amistosos, copas).
+MANUAL_FILE = _text("VOLEY_MANUAL_FILE", "data/partidos_manual.json")
+
 # Marca que ponemos en cada evento para reconocer los nuestros.
 EVENT_SOURCE_TAG = "voley-alianza-reminder"
 

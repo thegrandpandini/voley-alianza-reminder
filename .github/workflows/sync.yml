@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "voley/**"
+      - "data/**"
       - "sync.py"
       - ".github/workflows/sync.yml"
 

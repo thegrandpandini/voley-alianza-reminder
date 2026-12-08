@@ -7,7 +7,7 @@ Por qué no usamos `google-api-python-client`:
 
 Los eventos se marcan con `extendedProperties.private`:
     source      = "voley-alianza-reminder"   -> reconoce nuestros eventos
-    fpv_event_id = "11174"                   -> evita duplicados
+    fpv_event_id = "11174" / "mundial-2026-01"  -> evita duplicados
     fingerprint  = "0bb580..."               -> detecta reprogramaciones
 
 Así no dependemos de comparar títulos: si la FPV cambia la hora de un partido,
@@ -59,7 +59,7 @@ def _payload(item: Match) -> dict:
         "extendedProperties": {
             "private": {
                 "source": config.EVENT_SOURCE_TAG,
-                "fpv_event_id": str(item.fpv_id),
+                "fpv_event_id": item.external_key,
                 "fingerprint": item.fingerprint,
             }
         },
@@ -192,7 +192,7 @@ def sync(
 
     wanted: set[str] = set()
     for item in matches:
-        key = str(item.fpv_id)
+        key = item.external_key
         wanted.add(key)
         try:
             current = existing.get(key)

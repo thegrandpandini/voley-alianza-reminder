@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import sys
 from datetime import datetime, timedelta
 
-from . import config, fpv, match as match_mod
+from . import config, fpv, manual, match as match_mod
 
 
 def load_matches(now: datetime | None = None) -> list[tuple]:
@@ -12,6 +13,11 @@ def load_matches(now: datetime | None = None) -> list[tuple]:
 
     Los terminados se devuelven aparte porque no queremos crear avisos para
     partidos que ya pasaron, pero sí nos sirven para detectar cambios.
+
+    Se combinan dos fuentes:
+      - la API de la FPV (lo que la federación organiza),
+      - data/partidos_manual.json (torneos que la FPV no publica: Mundial de
+        Clubes, amistosos, copas).
     """
     reference = now or datetime.now(config.PERU_TZ)
     after = (reference - timedelta(days=config.LOOKBACK_DAYS)).strftime("%Y-%m-%dT%H:%M:%S")
@@ -38,6 +44,24 @@ def load_matches(now: datetime | None = None) -> list[tuple]:
             finished.append(parsed)
         else:
             pending.append(parsed)
+
+    # --- partidos que la FPV no publica ------------------------------------
+    extras, warnings = manual.load()
+    for warning in warnings:
+        print(f"aviso: {warning}", file=sys.stderr)
+
+    # Si la FPV acabara publicando el mismo partido, no lo duplicamos.
+    ya_estan = {(m.home, m.away, m.start) for m in pending + finished}
+
+    for extra in extras:
+        if (extra.home, extra.away, extra.start) in ya_estan:
+            continue
+        if extra.start > horizon:
+            continue
+        if extra.end < reference:
+            finished.append(extra)
+        else:
+            pending.append(extra)
 
     pending.sort(key=lambda m: m.start)
     finished.sort(key=lambda m: m.start)

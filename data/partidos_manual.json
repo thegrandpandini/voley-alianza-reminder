@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mundial-clubes-2026-01",
+    "start": "2026-12-08T18:30",
+    "duration_min": 150,
+    "home": "Alianza Lima",
+    "away": "Osasco",
+    "venue": "Gimnasio Polideportivo Wlamir Marques, São Paulo",
+    "competition": "Mundial de Clubes 2026",
+    "url": "https://en.volleyballworld.com/volleyball/competitions/club-world-championship-women/"
+  },
+  {
+    "id": "mundial-clubes-2026-02",
+    "start": "2026-12-09T11:30",
+    "duration_min": 150,
+    "home": "Alianza Lima",
+    "away": "NEC Red Rockets Kawasaki",
+    "venue": "Gimnasio Polideportivo Wlamir Marques, São Paulo",
+    "competition": "Mundial de Clubes 2026",
+    "url": "https://en.volleyballworld.com/volleyball/competitions/club-world-championship-women/"
+  },
+  {
+    "id": "mundial-clubes-2026-03",
+    "start": "2026-12-10T11:30",
+    "duration_min": 150,
+    "home": "Eczacıbaşı Peron Istanbul",
+    "away": "Alianza Lima",
+    "venue": "Gimnasio Polideportivo Wlamir Marques, São Paulo",
+    "competition": "Mundial de Clubes 2026",
+    "url": "https://en.volleyballworld.com/volleyball/competitions/club-world-championship-women/"
+  }
+]

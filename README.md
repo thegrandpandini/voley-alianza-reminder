@@ -400,6 +400,56 @@ python -c "from voley import fpv; [print(i, n) for i, n in sorted(fpv.fetch_team
 
 Copia el ID y úsalo con `VOLEY_TEAM_ID`.
 
+### Partidos que la FPV no publica (Mundial de Clubes, amistosos, copas)
+
+La FPV sólo publica lo que ella organiza. Su lista de competiciones es corta:
+`LNSV`, `LNIV`, `Mundial U17 Perú 2024` y `Sudamericano de Clubes`. **El Mundial
+de Clubes de la FIVB no está ahí** — es un torneo de Volleyball World y por más
+que el robot reintente, nunca lo va a encontrar.
+
+Para esos casos hay una segunda fuente, escrita a mano:
+
+**`data/partidos_manual.json`**
+
+```json
+[
+  {
+    "id": "mundial-clubes-2026-01",
+    "start": "2026-12-08T18:30",
+    "duration_min": 150,
+    "home": "Alianza Lima",
+    "away": "Osasco",
+    "venue": "Gimnasio Polideportivo Wlamir Marques, São Paulo",
+    "competition": "Mundial de Clubes 2026",
+    "url": "https://en.volleyballworld.com/..."
+  }
+]
+```
+
+Reglas:
+
+- `id` debe ser **único y estable**. Es lo que usa el calendario para reconocer el
+  evento; si lo cambias, el partido se duplica en vez de actualizarse.
+- `start` va en **hora de Perú** (la del cartel del torneo). El robot la convierte.
+- Sólo `id`, `start`, `home` y `away` son obligatorios. Si falta algo, la entrada
+  se ignora con un aviso, sin romper el resto.
+- Si la FPV llegara a publicar el mismo partido, no se duplica: se detecta por
+  equipo + fecha y se descarta el manual.
+
+Después de editar el archivo:
+
+```powershell
+python sync.py check     # comprobar que aparece
+.\actualizar_ahora.ps1   # publicarlo
+```
+
+GitHub también reacciona solo a los cambios en `data/` (está en los `paths` del
+workflow), así que un push basta.
+
+> Para el Mundial de Clubes, la fase de grupos son los tres partidos del 8, 9 y 10
+> de diciembre. Los cruces de cuartos, semis y final (11–13 de diciembre) dependen
+> de los resultados: agrégalos a mano cuando se sepan.
+
 ---
 
 ## Problemas frecuentes
@@ -470,7 +520,7 @@ tareas de Windows (la línea exacta está en la cabecera de `actualizar_ahora.ps
 python -m unittest discover -s tests -t . -v
 ```
 
-51 pruebas: que el filtro por ID rechace a *Deportivo Alianza*, que los segundos
+60 pruebas: que el filtro por ID rechace a *Deportivo Alianza*, que los segundos
 basura se descarten, que los avisos del `.ics` sean válidos, la conversión a UTC,
 el escapado y plegado de líneas, que no dependamos de `?teams=`, las reglas de
 horario de verano del Este (incluidos los dos cambios de hora), y el trato del
@@ -496,11 +546,13 @@ voley/
   ics.py       Generador de archivos .ics (RFC 5545)
   auth.py      Login OAuth con Google (sólo librería estándar)
   gcal.py      Cliente REST de Google Calendar
+  manual.py    Lee data/partidos_manual.json (torneos ajenos a la FPV)
 sync.py        CLI: check / ics / login / sync
 publicar_en_github.ps1   Publica el repo en GitHub (con revisión de credenciales)
 actualizar_ahora.ps1     Regenera el .ics y lo publica (respaldo si GitHub falla)
-tests/         51 pruebas + fixtures reales
+tests/         60 pruebas + fixtures reales
 .github/       Workflow diario
+data/          Partidos que la FPV no publica (editado a mano)
 docs/          El .ics publicado (GitHub Pages)
 ```
 
