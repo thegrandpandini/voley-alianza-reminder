@@ -8,65 +8,8 @@ X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:mundial-clubes-2026-01@fpv.org.pe
-DTSTAMP:20261208T232728Z
-DTSTART:20261208T233000Z
-DTEND:20261209T020000Z
-SUMMARY:🏐 Alianza Lima vs Osasco · Mundial de Clubes 2026
-DESCRIPTION:Alianza Lima vs Osasco\nCompetencia: Mundial de Clubes 2026\
- nSede: Gimnasio Polideportivo Wlamir Marques\, São Paulo\nInicio: 08/1
- 2/2026 18:30 (hora del Este)\n\nFicha oficial: https://en.volleyballwor
- ld.com/volleyball/competitions/club-world-championship-women/\n\nGenera
- do automáticamente por voley-alianza-reminder
-LOCATION:Gimnasio Polideportivo Wlamir Marques\, São Paulo
-URL:https://en.volleyballworld.com/volleyball/competitions/club-world-ch
- ampionship-women/
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-SEQUENCE:0
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Partido de Alianza Lima
-TRIGGER:-PT1440M
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Partido de Alianza Lima
-TRIGGER:-PT60M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:mundial-clubes-2026-02@fpv.org.pe
-DTSTAMP:20261208T232728Z
-DTSTART:20261209T163000Z
-DTEND:20261209T190000Z
-SUMMARY:🏐 Alianza Lima vs NEC Red Rockets Kawasaki · Mundial de Club
- es 2026
-DESCRIPTION:Alianza Lima vs NEC Red Rockets Kawasaki\nCompetencia: Mundi
- al de Clubes 2026\nSede: Gimnasio Polideportivo Wlamir Marques\, São P
- aulo\nInicio: 09/12/2026 11:30 (hora del Este)\n\nFicha oficial: https:
- //en.volleyballworld.com/volleyball/competitions/club-world-championshi
- p-women/\n\nGenerado automáticamente por voley-alianza-reminder
-LOCATION:Gimnasio Polideportivo Wlamir Marques\, São Paulo
-URL:https://en.volleyballworld.com/volleyball/competitions/club-world-ch
- ampionship-women/
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-SEQUENCE:0
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Partido de Alianza Lima
-TRIGGER:-PT1440M
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Partido de Alianza Lima
-TRIGGER:-PT60M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:mundial-clubes-2026-03@fpv.org.pe
-DTSTAMP:20261208T232728Z
+DTSTAMP:20261210T025056Z
 DTSTART:20261210T163000Z
 DTEND:20261210T190000Z
 SUMMARY:🏐 Eczacıbaşı Peron Istanbul vs Alianza Lima · Mundial de 
@@ -95,7 +38,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fpv-11406@fpv.org.pe
-DTSTAMP:20261208T232728Z
+DTSTAMP:20261210T025056Z
 DTSTART:20261216T223000Z
 DTEND:20261217T010000Z
 SUMMARY:🏐 Alianza Lima vs Soan · LNSV
@@ -121,7 +64,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fpv-11432@fpv.org.pe
-DTSTAMP:20261208T232728Z
+DTSTAMP:20261210T025056Z
 DTSTART:20261220T233000Z
 DTEND:20261221T020000Z
 SUMMARY:🏐 Latino Amisa vs Alianza Lima · LNSV
