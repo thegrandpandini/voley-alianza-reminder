@@ -7,4 +7,30 @@ X-WR-CALNAME:Alianza Lima Vóley
 X-WR-TIMEZONE:America/New_York
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fpv-12123@fpv.org.pe
+DTSTAMP:20261229T195055Z
+DTSTART:20270103T233000Z
+DTEND:20270104T020000Z
+SUMMARY:🏐 Alianza Lima vs Cultural Deportivo Géminis · LNSV
+DESCRIPTION:Alianza Lima vs Cultural Deportivo Géminis\nCompetencia: LN
+ SV\nSede: Polideportivo Luisa Fuentes\nInicio: 03/01/2027 18:30 (hora d
+ el Este)\n\nFicha oficial: https://fpv.org.pe/event/alianza-lima-gemini
+ s-6/\n\nGenerado automáticamente por voley-alianza-reminder
+LOCATION:Polideportivo Luisa Fuentes
+URL:https://fpv.org.pe/event/alianza-lima-geminis-6/
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+SEQUENCE:0
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Partido de Alianza Lima
+TRIGGER:-PT1440M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Partido de Alianza Lima
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
 END:VCALENDAR
